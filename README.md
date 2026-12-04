@@ -57,6 +57,6 @@ I was selected for Amazon ML Summer School and as a Harvard HPAIR scholar. I’v
 I’m happy to talk about software engineering and applied AI roles, especially work involving search, backend systems or local inference. [Message me on LinkedIn](https://www.linkedin.com/in/mrmayankmathur/) or use the email below.
 
 <p align="center">
-  <img align="middle" src="https://readmes.pages.dev/clock/asia-calcutta/seconds/work-10-18/sleep-0-8/card" height="80" alt="My local time in India · UTC+05:30">
+  <img align="middle" src="https://profile-clock.mrmayankmathurdelhiclock.workers.dev/" height="110" alt="My local time in New Delhi, India · UTC+05:30">
   <img align="middle" src="./privacy-email.svg" height="40" alt="Contact Email" />
 </p>
