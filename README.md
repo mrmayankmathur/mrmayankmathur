@@ -1,4 +1,4 @@
-<pre><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="./terminal-mobile-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./terminal-still.svg"><source media="(max-width: 640px)" srcset="./terminal-mobile.svg"><img width="100%" src="./terminal.svg" alt="Mayank Mathur · Software engineer working on applied AI. Run whoami, cat about.txt and ls projects to see CandIQ, SobaHealth, CXSupport and GeminiDecode."></picture></pre>
+ <pre><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="./terminal-mobile-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./terminal-still.svg"><source media="(max-width: 640px)" srcset="./terminal-mobile.svg"><img width="100%" src="./terminal.svg" alt="Mayank Mathur · Software engineer working on applied AI. Run whoami, cat about.txt and ls projects to see CandIQ, SobaHealth, CXSupport and GeminiDecode."></picture></pre>
 
 I’m **Mayank Mathur**, a software engineer in India. I build search engines, backend services and AI applications that can run offline. For [CandIQ.ai](https://github.com/mrmayankmathur/CandIQ), I had a CPU, a 16 GB memory limit and 100,000+ candidate profiles. With the indexes built ahead of time, my ranking run produced a shortlist of 100 in **49.8 seconds**.
 
@@ -56,8 +56,7 @@ I was selected for Amazon ML Summer School and as a Harvard HPAIR scholar. I’v
 
 I’m happy to talk about software engineering and applied AI roles, especially work involving search, backend systems or local inference. [Message me on LinkedIn](https://www.linkedin.com/in/mrmayankmathur/) or use the email below.
 
-<p align="center" items="center">
-  <img align="middle" src="https://readmes.pages.dev/clock/asia-calcutta/seconds/work-10-18/sleep-0-8/card" height="70" alt="My local time in India · UTC+05:30">
-  <img src="./privacy-email.svg" height="70" alt="Contact Email" />
-  <img src="https://komarev.com/ghpvc/?username=mrmayankmathur&label=VIEWS&color=D4955A&style=flat-square&labelColor=0B0D12" height="70" alt="Profile Views" />
+<p align="center">
+  <img align="middle" src="https://readmes.pages.dev/clock/asia-calcutta/seconds/work-10-18/sleep-0-8/card" height="80" alt="My local time in India · UTC+05:30">
+  <img align="middle" src="./privacy-email.svg" height="40" alt="Contact Email" />
 </p>
