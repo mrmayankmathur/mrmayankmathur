@@ -277,7 +277,7 @@
     <rect x="28" y="302" width="244" height="130" rx="9" class="card"/>
     <circle cx="256" cy="319" r="3" class="led-live"/>
     <text x="44" y="323" class="kicker">03 / EDGE &amp; VOICE INFERENCE</text>
-    <text x="44" y="344" class="title">SobaHealth · Nagrik Saathi</text>
+    <text x="44" y="344" class="title">SobaHealth · Cyber Sahayya</text>
     <text x="44" y="362" class="desc">Offline Gemma 4 &amp; 22-lang civic voice</text>
     <rect x="44" y="375" width="104" height="20" rx="4" class="pill"/>
     <text x="52" y="389" class="chip c-amber">LoRA · Ollama</text>
