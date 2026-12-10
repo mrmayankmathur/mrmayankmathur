@@ -64,7 +64,7 @@
         animation: curShow 0.01s linear var(--t0) forwards, curBlink 1.05s steps(2, start) calc(var(--t0) + 0.8s) infinite;
       }
 
-      /* 2. Core Hub Boot & Radar Ring */
+      /* 2. Core Hub Boot &amp; Radar Ring */
       .boot-core {
         opacity: 0;
         transform-box: fill-box;
@@ -114,7 +114,7 @@
       .node-q4 { animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t0) + 2.25s) forwards; }
       .node-spine { animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t0) + 2.45s) forwards; }
 
-      /* 5. Packets & Live Status Dots */
+      /* 5. Packets &amp; Live Status Dots */
       .pkt-layer {
         opacity: 0;
         animation: showEl 0.35s ease calc(var(--t0) + 2.2s) forwards;
@@ -168,7 +168,7 @@
   <circle cx="70" cy="29" r="5.2" fill="#27c93f"/>
   <text x="460" y="33" text-anchor="middle" class="bar-title">mrmayankmathur — s02 · ecosystem</text>
 
-  <!-- Command Prompt & Status Row -->
+  <!-- Command Prompt &amp; Status Row -->
   <text x="28" y="72" class="p-user">mrmayankmathur</text>
   <text x="148" y="72" class="p-tilde">~</text>
   <text x="163" y="72" class="p-dollar">$</text>
@@ -273,7 +273,7 @@
     <text x="664" y="210" class="p-meta">Fusion RAG + 17+ security controls</text>
   </g>
 
-  <!-- QUADRANT 2 (Bottom-Left): Edge & Voice Inference -->
+  <!-- QUADRANT 2 (Bottom-Left): Edge &amp; Voice Inference -->
   <g class="node-q2">
     <rect x="28" y="302" width="244" height="130" rx="9" class="card"/>
     <circle cx="256" cy="319" r="3" class="led-live"/>
@@ -287,7 +287,7 @@
     <text x="44" y="416" class="p-meta">Quantized local inference + SQLite</text>
   </g>
 
-  <!-- QUADRANT 4 (Bottom-Right): Event Workflows & Multilingual -->
+  <!-- QUADRANT 4 (Bottom-Right): Event Workflows &amp; Multilingual -->
   <g class="node-q4">
     <rect x="648" y="302" width="244" height="130" rx="9" class="card"/>
     <circle cx="876" cy="319" r="3" class="led-live"/>
