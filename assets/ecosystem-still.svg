@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 920 536" width="100%" role="img" aria-label="s02 · Mayank Mathur Animated Engineering Ecosystem Map">
+  <defs>
+    <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.85" fill="#1e2631"/>
+    </pattern>
+
+    <linearGradient id="coreHalo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <filter id="pktGlow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Motion Paths for Live Data Packets -->
+    <path id="bus-q1" d="M 350 252 C 304 252, 310 160, 272 160"/>
+    <path id="bus-q2" d="M 350 288 C 304 288, 310 368, 272 368"/>
+    <path id="bus-q3" d="M 570 252 C 616 252, 610 160, 648 160"/>
+    <path id="bus-q4" d="M 570 288 C 616 288, 610 368, 648 368"/>
+    <path id="bus-spine" d="M 460 326 L 460 452"/>
+
+    <style>
+      :root {
+        /* Master start delay: keep 0.3s for instant boot, or set 6.4s to start after fastfetch */
+        --t0: 0.3s;
+      }
+      .win-bg { fill: #0d1117; stroke: #21262d; stroke-width: 1.5; }
+      .bar-bg { fill: #1a2029; stroke: #262e3a; stroke-width: 1; }
+      .bar-title { font: 500 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #7d8590; }
+
+      .p-user { font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #4ade80; }
+      .p-tilde { font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #38bdf8; }
+      .p-dollar { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+      .p-cmd { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+      .p-tag { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f59e0b; letter-spacing: 0.12em; }
+      .p-meta { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7d8590; }
+
+      .card { fill: #121820; stroke: #252f3d; stroke-width: 1.25; }
+      .card-core { fill: #141c26; stroke: #f59e0b; stroke-width: 1.5; }
+      .pill { fill: #0d1117; stroke: #2a3442; stroke-width: 1; }
+
+      .kicker { font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7d8590; letter-spacing: 0.09em; }
+      .kicker-amber { fill: #f59e0b; }
+      .title { font: 700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+      .desc { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .chip { font: 500 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #c9d1d9; }
+      .c-blue { fill: #58a6ff; }
+      .c-amber { fill: #f59e0b; }
+      .c-green { fill: #4ade80; }
+
+      /* 1. Command Typewriter Reveal */
+      .cmd-wrap {
+        clip-path: inset(0 100% 0 0);
+        animation: typeCmd 0.75s steps(28, end) var(--t0) forwards;
+      }
+      .cursor {
+        fill: #e6edf3;
+        opacity: 0;
+        animation: curShow 0.01s linear var(--t0) forwards, curBlink 1.05s steps(2, start) calc(var(--t0) + 0.8s) infinite;
+      }
+
+      /* 2. Core Hub Boot & Radar Ring */
+      .boot-core {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t0) + 0.85s) forwards;
+      }
+      .radar-ring {
+        fill: none;
+        stroke: #f59e0b;
+        stroke-width: 1.2;
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: radarPulse 3.2s ease-out calc(var(--t0) + 1.3s) infinite;
+      }
+
+      /* 3. Circuit Bus Line Drawing */
+      .wire-base {
+        fill: none;
+        stroke: #263241;
+        stroke-width: 1.4;
+        stroke-dasharray: 240;
+        stroke-dashoffset: 240;
+        animation: drawWire 0.7s ease-out calc(var(--t0) + 1.15s) forwards;
+      }
+      .wire-dash {
+        fill: none;
+        stroke: #38bdf8;
+        stroke-width: 1.25;
+        stroke-dasharray: 4 12;
+        opacity: 0;
+        animation: showEl 0.4s ease calc(var(--t0) + 1.95s) forwards, dashFlow 2.6s linear calc(var(--t0) + 1.95s) infinite;
+      }
+      .wire-dash-amber {
+        stroke: #f59e0b;
+      }
+
+      /* 4. Staggered Node Cards */
+      .node-q1, .node-q2, .node-q3, .node-q4, .node-spine {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .node-q1 { animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t0) + 1.65s) forwards; }
+      .node-q3 { animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t0) + 1.85s) forwards; }
+      .node-q2 { animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t0) + 2.05s) forwards; }
+      .node-q4 { animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t0) + 2.25s) forwards; }
+      .node-spine { animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t0) + 2.45s) forwards; }
+
+      /* 5. Packets & Live Status Dots */
+      .pkt-layer {
+        opacity: 0;
+        animation: showEl 0.35s ease calc(var(--t0) + 2.2s) forwards;
+      }
+      .led-live {
+        fill: #4ade80;
+        animation: ledPulse 2.2s ease-in-out infinite;
+      }
+
+      @keyframes typeCmd { to { clip-path: inset(0 0% 0 0); } }
+      @keyframes curShow { to { opacity: 0.9; } }
+      @keyframes curBlink { to { opacity: 0; } }
+      @keyframes popIn {
+        0% { opacity: 0; transform: translateY(6px) scale(0.96); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes drawWire { to { stroke-dashoffset: 0; } }
+      @keyframes showEl { to { opacity: 0.78; } }
+      @keyframes dashFlow { to { stroke-dashoffset: -32; } }
+      @keyframes radarPulse {
+        0% { opacity: 0.55; transform: scale(0.96); }
+        80%, 100% { opacity: 0; transform: scale(1.14); }
+      }
+      @keyframes ledPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.32; }
+      }
+
+      /* static fallback */ @media all {
+        .cmd-wrap { clip-path: none !important; animation: none !important; }
+        .boot-core, .node-q1, .node-q2, .node-q3, .node-q4, .node-spine {
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+        }
+        .wire-base { stroke-dashoffset: 0 !important; animation: none !important; }
+        .wire-dash, .pkt-layer, .radar-ring, .cursor { opacity: 0 !important; animation: none !important; }
+        .led-live { animation: none !important; opacity: 1 !important; }
+      }
+    </style>
+  </defs>
+
+  <!-- Terminal Window Frame -->
+  <rect x="1" y="1" width="918" height="534" rx="12" class="win-bg"/>
+  <rect x="2" y="54" width="916" height="480" rx="10" fill="url(#dotGrid)" opacity="0.85"/>
+
+  <!-- macOS zsh Top Titlebar -->
+  <rect x="18" y="14" width="884" height="30" rx="7" class="bar-bg"/>
+  <circle cx="36" cy="29" r="5.2" fill="#ff5f56"/>
+  <circle cx="53" cy="29" r="5.2" fill="#ffbd2e"/>
+  <circle cx="70" cy="29" r="5.2" fill="#27c93f"/>
+  <text x="460" y="33" text-anchor="middle" class="bar-title">mrmayankmathur — s02 · ecosystem</text>
+
+  <!-- Command Prompt & Status Row -->
+  <text x="28" y="72" class="p-user">mrmayankmathur</text>
+  <text x="148" y="72" class="p-tilde">~</text>
+  <text x="163" y="72" class="p-dollar">$</text>
+  <g class="cmd-wrap">
+    <text x="178" y="72" class="p-cmd">./ecosystem --graph --live</text>
+  </g>
+  <rect x="396" y="60" width="7.5" height="14" class="cursor"/>
+
+  <text x="670" y="72" class="p-tag">S02 // ECOSYSTEM</text>
+  <circle cx="798" cy="68" r="3.6" class="led-live"/>
+  <text x="809" y="72" class="p-meta">6 active nodes</text>
+
+  <!-- Circuit Buses (Drawn from Center Core) -->
+  <use xlink:href="#bus-q1" href="#bus-q1" class="wire-base"/>
+  <use xlink:href="#bus-q2" href="#bus-q2" class="wire-base"/>
+  <use xlink:href="#bus-q3" href="#bus-q3" class="wire-base"/>
+  <use xlink:href="#bus-q4" href="#bus-q4" class="wire-base"/>
+  <use xlink:href="#bus-spine" href="#bus-spine" class="wire-base"/>
+
+  <use xlink:href="#bus-q1" href="#bus-q1" class="wire-dash"/>
+  <use xlink:href="#bus-q2" href="#bus-q2" class="wire-dash wire-dash-amber"/>
+  <use xlink:href="#bus-q3" href="#bus-q3" class="wire-dash wire-dash-amber"/>
+  <use xlink:href="#bus-q4" href="#bus-q4" class="wire-dash"/>
+  <use xlink:href="#bus-spine" href="#bus-spine" class="wire-dash"/>
+
+  <!-- Live Gliding Telemetry Packets (SMIL) -->
+  <g class="pkt-layer" filter="url(#pktGlow)">
+    <circle r="3.2" fill="#38bdf8">
+      <!-- animateMotion dur="2.5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+        <mpath xlink:href="#bus-q1"/>
+      </animateMotion -->
+    </circle>
+    <circle r="3.2" fill="#f59e0b">
+      <!-- animateMotion dur="2.8s" begin="0.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+        <mpath xlink:href="#bus-q3"/>
+      </animateMotion -->
+    </circle>
+    <circle r="3.2" fill="#f59e0b">
+      <!-- animateMotion dur="2.7s" begin="0.9s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+        <mpath xlink:href="#bus-q2"/>
+      </animateMotion -->
+    </circle>
+    <circle r="3.2" fill="#38bdf8">
+      <!-- animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+        <mpath xlink:href="#bus-q4"/>
+      </animateMotion -->
+    </circle>
+    <circle r="2.8" fill="#4ade80">
+      <!-- animateMotion dur="2.2s" begin="0.6s" repeatCount="indefinite">
+        <mpath xlink:href="#bus-spine"/>
+      </animateMotion -->
+    </circle>
+  </g>
+
+  <!-- CENTER HUB: Core Identity + Dual-M Monogram -->
+  <rect x="346" y="208" width="228" height="122" rx="12" class="radar-ring"/>
+  <g class="boot-core">
+    <rect x="344" y="206" width="232" height="126" rx="13" fill="url(#coreHalo)"/>
+    <rect x="350" y="212" width="220" height="114" rx="10" class="card-core"/>
+
+    <!-- Minimalist Dual-M Monogram Tile -->
+    <g transform="translate(365, 228)">
+      <rect width="40" height="40" rx="9" fill="#eef2f6"/>
+      <path d="M 8.5 30.5 V 15 C 8.5 10.8, 15 10.8, 17.2 15 L 20 20.2 L 22.8 15 C 25 10.8, 31.5 10.8, 31.5 15 V 30.5" fill="none" stroke="#121820" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 13.2 30.5 V 17.8 C 13.2 15.6, 16 15.6, 17.4 18.2 L 20 23 L 22.6 18.2 C 24 15.6, 26.8 15.6, 26.8 17.8 V 30.5" fill="none" stroke="#121820" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <text x="415" y="238" class="kicker kicker-amber">CORE RUNTIME</text>
+    <text x="415" y="255" class="title">mrmayankmathur</text>
+    <text x="415" y="271" class="desc">SWE · Applied AI &amp; Search</text>
+
+    <rect x="365" y="286" width="190" height="24" rx="5" class="pill"/>
+    <circle cx="378" cy="298" r="3.2" class="led-live"/>
+    <text x="388" y="302" class="chip c-amber">mayankmathur.vercel.app</text>
+  </g>
+
+  <!-- QUADRANT 1 (Top-Left): Hybrid Retrieval -->
+  <g class="node-q1">
+    <rect x="28" y="96" width="244" height="128" rx="9" class="card"/>
+    <circle cx="256" cy="113" r="3" class="led-live"/>
+    <text x="44" y="117" class="kicker">01 / HYBRID RETRIEVAL</text>
+    <text x="44" y="138" class="title">CandIQ.AI</text>
+    <text x="44" y="156" class="desc">Dense-sparse search fused via RRF</text>
+    <rect x="44" y="169" width="96" height="20" rx="4" class="pill"/>
+    <text x="52" y="183" class="chip c-blue">FAISS + BM25</text>
+    <rect x="146" y="169" width="110" height="20" rx="4" class="pill"/>
+    <text x="154" y="183" class="chip">Kotlin · Python</text>
+    <text x="44" y="210" class="p-meta">Sub-second candidate &amp; doc ranking</text>
+  </g>
+
+  <!-- QUADRANT 3 (Top-Right): Agentic Orchestration -->
+  <g class="node-q3">
+    <rect x="648" y="96" width="244" height="128" rx="9" class="card"/>
+    <circle cx="876" cy="113" r="3" class="led-live"/>
+    <text x="664" y="117" class="kicker">02 / AGENTIC ORCHESTRATION</text>
+    <text x="664" y="138" class="title">CXSupport</text>
+    <text x="664" y="156" class="desc">6-node stateful support email graph</text>
+    <rect x="664" y="169" width="88" height="20" rx="4" class="pill"/>
+    <text x="673" y="183" class="chip c-amber">LangGraph</text>
+    <rect x="758" y="169" width="118" height="20" rx="4" class="pill"/>
+    <text x="766" y="183" class="chip">FastAPI · PgSQL</text>
+    <text x="664" y="210" class="p-meta">Fusion RAG + 17+ security controls</text>
+  </g>
+
+  <!-- QUADRANT 2 (Bottom-Left): Edge & Voice Inference -->
+  <g class="node-q2">
+    <rect x="28" y="302" width="244" height="130" rx="9" class="card"/>
+    <circle cx="256" cy="319" r="3" class="led-live"/>
+    <text x="44" y="323" class="kicker">03 / EDGE &amp; VOICE INFERENCE</text>
+    <text x="44" y="344" class="title">SobaHealth · Nagrik Saathi</text>
+    <text x="44" y="362" class="desc">Offline Gemma 4 &amp; 22-lang civic voice</text>
+    <rect x="44" y="375" width="104" height="20" rx="4" class="pill"/>
+    <text x="52" y="389" class="chip c-amber">LoRA · Ollama</text>
+    <rect x="154" y="375" width="102" height="20" rx="4" class="pill"/>
+    <text x="163" y="389" class="chip">React Native</text>
+    <text x="44" y="416" class="p-meta">Quantized local inference + SQLite</text>
+  </g>
+
+  <!-- QUADRANT 4 (Bottom-Right): Event Workflows & Multilingual -->
+  <g class="node-q4">
+    <rect x="648" y="302" width="244" height="130" rx="9" class="card"/>
+    <circle cx="876" cy="319" r="3" class="led-live"/>
+    <text x="664" y="323" class="kicker">04 / WORKFLOWS &amp; EXTRACTION</text>
+    <text x="664" y="344" class="title">AutoFlow.ai · GeminiDecode</text>
+    <text x="664" y="362" class="desc">Event DAG engine &amp; 50+ lang doc AI</text>
+    <rect x="664" y="375" width="110" height="20" rx="4" class="pill"/>
+    <text x="672" y="389" class="chip c-blue">Next.js · Inngest</text>
+    <rect x="780" y="375" width="96" height="20" rx="4" class="pill"/>
+    <text x="788" y="389" class="chip">Neon · Gemini</text>
+    <text x="664" y="416" class="p-meta">Visual AI pipelines &amp; OCR extraction</text>
+  </g>
+
+  <!-- BOTTOM FOUNDATION SPINE -->
+  <g class="node-spine">
+    <rect x="120" y="452" width="680" height="60" rx="9" class="card"/>
+    <text x="140" y="474" class="kicker">05 / INFRASTRUCTURE, BACKEND &amp; RESEARCH SPINE</text>
+    <!-- Fastfetch-style ANSI Color Swatch Bar -->
+    <g transform="translate(674, 464)">
+      <rect x="0" y="0" width="11" height="7" rx="1.5" fill="#f87171"/>
+      <rect x="14" y="0" width="11" height="7" rx="1.5" fill="#4ade80"/>
+      <rect x="28" y="0" width="11" height="7" rx="1.5" fill="#f59e0b"/>
+      <rect x="42" y="0" width="11" height="7" rx="1.5" fill="#60a5fa"/>
+      <rect x="56" y="0" width="11" height="7" rx="1.5" fill="#c084fc"/>
+      <rect x="70" y="0" width="11" height="7" rx="1.5" fill="#38bdf8"/>
+      <rect x="84" y="0" width="11" height="7" rx="1.5" fill="#e2e8f0"/>
+      <rect x="98" y="0" width="11" height="7" rx="1.5" fill="#475569"/>
+    </g>
+    <text x="140" y="496" class="chip">Python · TypeScript · Java · Kotlin · C++ · PostgreSQL · Docker · DRDO-SSPL (1D Schrödinger-Poisson)</text>
+  </g>
+</svg>
